@@ -31,3 +31,7 @@
 
 6. **Fast `[profile.ota]` Build & GPHost Shipping (`src-tauri/Cargo.toml`, `scripts/ship.mjs`)**:
    - `[profile.ota]` (`inherits = "release"`, `lto = "off"`, `opt-level = 2`, `codegen-units = 32`, `incremental = true`, `debug = 0`, `strip = "debuginfo"`) with `-j 4` for fast incremental OTA builds, always resetting `package.json`, `tauri.conf.json`, and `Cargo.toml` back to `0.0.1` in `finally`.
+
+7. **Strict Git Push Prohibition (Exclusive Permission Required)**:
+   - **NEVER** run `git push` (or push commits/tags to any GitHub or remote repository) without the user's explicit, exclusive permission for that specific push.
+   - Commit and push only when the user explicitly commands a push.

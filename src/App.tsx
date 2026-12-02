@@ -974,47 +974,129 @@ export default function App() {
           )}
 
           {settingsTab === 'terms' && (
-            <div className="flex-1 px-3.5 py-2.5 overflow-y-auto space-y-2 text-[11px] leading-relaxed">
+            <div className="flex-1 px-3.5 py-2.5 overflow-y-auto space-y-2.5 text-[11px] leading-relaxed">
               <div className="font-bold text-xs">Terms of Use &amp; Liability Disclaimer</div>
-              <p className="text-zinc-500 dark:text-zinc-400">
-                BLE (Battery Lock Engine) is built by <strong>Gaurav Patil</strong> as a
-                lightweight utility (&ldquo;By Dev, For Dev&rdquo;) and is provided strictly{' '}
-                <strong>&ldquo;AS IS&rdquo;</strong> without any warranty.
-              </p>
-              <p className="text-zinc-500 dark:text-zinc-400">
-                BLE communicates with your laptop&apos;s built-in battery controller and Windows
-                power APIs. By using BLE, you agree that Gaurav Patil is{' '}
-                <strong>not responsible or liable</strong> for any battery wear, firmware behavior,
-                hardware issue, or data loss.
-              </p>
+              <div
+                className={cn(
+                  'rounded-lg border p-2.5 space-y-2',
+                  darkMode ? 'bg-zinc-900/50 border-zinc-800' : 'bg-zinc-50/70 border-zinc-200/90'
+                )}
+              >
+                <div>
+                  <div className="font-semibold text-[11px]">1. &ldquo;AS IS&rdquo; Utility</div>
+                  <p className="text-zinc-500 dark:text-zinc-400">
+                    BLE (Battery Lock Engine) is built by <strong>Gaurav Patil</strong> (&ldquo;By
+                    Dev, For Dev&rdquo;) and is provided strictly <strong>&ldquo;AS IS&rdquo;</strong>{' '}
+                    without warranties of any kind.
+                  </p>
+                </div>
+                <div>
+                  <div className="font-semibold text-[11px]">2. Battery &amp; Power Control</div>
+                  <p className="text-zinc-500 dark:text-zinc-400">
+                    BLE interacts with your laptop&apos;s built-in battery controller and Windows
+                    power settings. By using BLE, you agree that Gaurav Patil is{' '}
+                    <strong>not responsible or liable</strong> for any battery wear, system
+                    behavior, hardware issue, or data loss.
+                  </p>
+                </div>
+                <div>
+                  <div className="font-semibold text-[11px]">3. Automatic Updates</div>
+                  <p className="text-zinc-500 dark:text-zinc-400">
+                    BLE automatically checks for official updates when opened, waits until you are
+                    idle before restarting, and restores the previous working version if an update
+                    fails to start cleanly.
+                  </p>
+                </div>
+                <div>
+                  <div className="font-semibold text-[11px]">4. Permitted Scope</div>
+                  <p className="text-zinc-500 dark:text-zinc-400">
+                    Licensed for personal and authorized Windows laptops. Please verify your charge
+                    limit settings before unplugging for travel.
+                  </p>
+                </div>
+              </div>
             </div>
           )}
 
           {settingsTab === 'privacy' && (
-            <div className="flex-1 px-3.5 py-2.5 overflow-y-auto space-y-2 text-[11px] leading-relaxed">
+            <div className="flex-1 px-3.5 py-2.5 overflow-y-auto space-y-2.5 text-[11px] leading-relaxed">
               <div className="font-bold text-xs">Privacy Guarantee</div>
-              <p className="text-zinc-500 dark:text-zinc-400">
-                BLE runs <strong>100% locally</strong> on your PC. Your battery readings, lock
-                preferences, and settings never leave your device.
-              </p>
-              <p className="text-zinc-500 dark:text-zinc-400">
-                Zero analytics, zero ads, and zero personal file tracking. Background update checks
-                only fetch signed app releases over HTTPS.
-              </p>
+              <div
+                className={cn(
+                  'rounded-lg border p-2.5 space-y-2',
+                  darkMode ? 'bg-zinc-900/50 border-zinc-800' : 'bg-zinc-50/70 border-zinc-200/90'
+                )}
+              >
+                <div>
+                  <div className="font-semibold text-[11px]">1. Local-First Operation</div>
+                  <p className="text-zinc-500 dark:text-zinc-400">
+                    BLE runs locally on your PC. Your battery readings, charge limits, and
+                    preferences stay on your device and are never uploaded.
+                  </p>
+                </div>
+                <div>
+                  <div className="font-semibold text-[11px]">2. Zero Telemetry &amp; Zero Ads</div>
+                  <p className="text-zinc-500 dark:text-zinc-400">
+                    No usage analytics, no ad networks, no background tracking, and no personal file
+                    access of any kind.
+                  </p>
+                </div>
+                <div>
+                  <div className="font-semibold text-[11px]">3. Quiet Update Checks</div>
+                  <p className="text-zinc-500 dark:text-zinc-400">
+                    Automatic update checks run only when you open the app UI and fetch official
+                    verified releases over HTTPS without sending personal data.
+                  </p>
+                </div>
+                <div>
+                  <div className="font-semibold text-[11px]">4. Full User Control</div>
+                  <p className="text-zinc-500 dark:text-zinc-400">
+                    You can clear all locally saved preferences at any time using{' '}
+                    <strong>Reset settings</strong> inside Settings.
+                  </p>
+                </div>
+              </div>
             </div>
           )}
 
           {settingsTab === 'aou' && (
-            <div className="flex-1 px-3.5 py-2.5 overflow-y-auto space-y-2 text-[11px] leading-relaxed">
+            <div className="flex-1 px-3.5 py-2.5 overflow-y-auto space-y-2.5 text-[11px] leading-relaxed">
               <div className="font-bold text-xs">Acceptable Use (AOU) &amp; Device ID Policy</div>
-              <p className="text-zinc-500 dark:text-zinc-400">
-                You may use BLE freely on your personal or authorized Windows laptops.
-              </p>
-              <p className="text-zinc-500 dark:text-zinc-400">
-                Modifying binaries, stripping signatures, spoofing Device IDs, or redistributing
-                tampered builds is strictly prohibited and triggers a{' '}
-                <strong>permanent Device ID ban</strong>.
-              </p>
+              <div
+                className={cn(
+                  'rounded-lg border p-2.5 space-y-2',
+                  darkMode ? 'bg-zinc-900/50 border-zinc-800' : 'bg-zinc-50/70 border-zinc-200/90'
+                )}
+              >
+                <div>
+                  <div className="font-semibold text-[11px]">1. Authorized Usage</div>
+                  <p className="text-zinc-500 dark:text-zinc-400">
+                    You may use BLE freely on your personal or authorized Windows laptops to manage
+                    battery charge limits and view battery health.
+                  </p>
+                </div>
+                <div>
+                  <div className="font-semibold text-[11px]">2. Official Releases Only</div>
+                  <p className="text-zinc-500 dark:text-zinc-400">
+                    Only official verified releases and automatic updates from the publisher are
+                    supported. Tampered or unofficial copies are not permitted.
+                  </p>
+                </div>
+                <div>
+                  <div className="font-semibold text-[11px]">3. Anti-Tampering Rules</div>
+                  <p className="text-zinc-500 dark:text-zinc-400">
+                    Modifying application files, bypassing security checks, spoofing Device IDs, or
+                    redistributing altered builds is strictly prohibited.
+                  </p>
+                </div>
+                <div>
+                  <div className="font-semibold text-[11px]">4. Device ID Enforcement</div>
+                  <p className="text-zinc-500 dark:text-zinc-400">
+                    Tampering violations trigger a <strong>permanent Device ID ban</strong> blocking
+                    application access and future updates.
+                  </p>
+                </div>
+              </div>
             </div>
           )}
 
