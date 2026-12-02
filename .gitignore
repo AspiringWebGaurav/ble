@@ -1,0 +1,47 @@
+# Dependencies & Vite
+node_modules/
+dist/
+dist-ssr/
+.vite/
+.vite-temp/
+*.tsbuildinfo
+
+# Rust & Tauri build outputs
+src-tauri/target/
+src-tauri/gen/
+
+# Secrets, environment & private signing keys (keep .env.example & *.key.pub)
+.local/
+.env
+.env.*
+!.env.example
+.tauri/*.key
+*.key
+*.pem
+*.pfx
+
+# OTA containers, installers & runtime artifacts
+*.bin
+*.sig
+*.exe
+*.msi
+*.nsis
+*.old
+*.tmp
+*.bad
+update_restart.flag
+
+# Logs & Playwright/test outputs
+*.log
+npm-debug.log*
+test-results/
+playwright-report/
+.playwright/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/

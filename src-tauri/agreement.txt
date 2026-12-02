@@ -1,0 +1,48 @@
+BLE (BATTERY LOCK ENGINE) — DEVELOPER LICENSE, HARDWARE ID & LIABILITY AGREEMENT
+================================================================================
+Author & Publisher : Gaurav Patil
+Official Portal    : https://gauravpatil.site
+Product            : BLE (Battery Lock Engine) for Windows
+Model              : Built by Dev, For Dev — Lightweight Utility
+
+1. END-USER LICENSE & HARDWARE ID (HWID) BINDING
+--------------------------------------------------------------------------------
+BLE is authored and published by Gaurav Patil. You are granted a personal,
+non-exclusive, revocable license to execute BLE on compatible Windows devices.
+
+Each installation computes a deterministic local Hardware ID (HWID) derived
+from non-sensitive machine identifiers solely for abuse prevention, software
+integrity enforcement, and remote revocation of misused clients. No personal
+files, documents, keystrokes, or browsing data are ever collected or uploaded.
+
+2. ZERO-RESPONSIBILITY & HARDWARE DISCLAIMER ("AS IS")
+--------------------------------------------------------------------------------
+BLE communicates directly with manufacturer ACPI / WMI / Embedded Controller
+(EC) interfaces (such as Lenovo EnergyDrv, ThinkPad PowerMgr, ASUS ATKACPI,
+or Dell SMBIOS) and Windows Power Status APIs to report battery telemetry and
+toggle vendor-supported charge thresholds (~60% conservation lock).
+
+THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. BY USING BLE, YOU EXPLICITLY AGREE THAT THE AUTHOR (GAURAV PATIL) IS
+NOT RESPONSIBLE OR LIABLE FOR ANY BATTERY WEAR, DEGRADATION, FIRMWARE RESET,
+CHARGING BEHAVIOR, HARDWARE FAILURE, SYSTEM INSTABILITY, DATA LOSS, OR DIRECT
+OR INDIRECT DAMAGES ARISING FROM USE OR INABILITY TO USE THIS SOFTWARE.
+
+Vendor firmware behavior varies across laptop manufacturers, BIOS revisions,
+and Windows updates. Always monitor your device behavior after updates.
+
+3. ANTI-TAMPERING & PERMANENT HARDWARE BAN POLICY
+--------------------------------------------------------------------------------
+You may NOT reverse-engineer for cracking/redistribution, patch, inject DLLs
+into, bypass signature checks on, spoof Hardware IDs for, or redistribute
+modified builds of BLE.
+
+Unauthorized modification, tampering, or misuse triggers an immediate and
+permanent Hardware ID (HWID) ban enforced locally and via global OTA updates
+across the Gaurav Patil software ecosystem.
+
+4. PRIVACY & OVER-THE-AIR (OTA) UPDATES
+--------------------------------------------------------------------------------
+Battery readings and charge-lock toggles execute 100% locally on your PC.
+Background update checks contact only the official GPHost / Cloudflare R2
+Global CDN endpoints over HTTPS to verify signed releases and revocation lists.

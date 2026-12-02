@@ -1,0 +1,57 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "BLE",
+  "mainBinaryName": "ble",
+  "version": "0.0.1",
+  "identifier": "com.ble.app",
+  "build": {
+    "beforeDevCommand": "npm run dev:frontend --silent",
+    "devUrl": "http://127.0.0.1:1422",
+    "beforeBuildCommand": "npm run build:frontend",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [],
+    "security": {
+      "csp": null,
+      "capabilities": [
+        "default"
+      ]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "publisher": "Gaurav Patil",
+    "copyright": "Copyright © 2026 Gaurav Patil (https://gauravpatil.site). All rights reserved.",
+    "license": "MIT",
+    "licenseFile": "agreement.txt",
+    "category": "Utility",
+    "shortDescription": "Minimalist Battery Lock Engine (60% Charge Limit & Live Level)",
+    "longDescription": "BLE (Battery Lock Engine) provides a fast, zero-bloat 60% battery conservation lock and live Windows battery monitor built by dev for dev.",
+    "targets": [
+      "nsis"
+    ],
+    "windows": {
+      "nsis": {
+        "template": "installer.nsi",
+        "compression": "none",
+        "installMode": "currentUser",
+        "languages": [
+          "English"
+        ],
+        "startMenuFolder": "BLE",
+        "installerIcon": "icons/icon.ico",
+        "uninstallerIcon": "icons/uninstall.ico",
+        "headerImage": "icons/nsis-header.bmp",
+        "sidebarImage": "icons/nsis-sidebar.bmp"
+      }
+    },
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  }
+}
