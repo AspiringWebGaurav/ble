@@ -10,6 +10,9 @@ const SUITE_READY_EVENTS: [&str; 5] = [
 ];
 
 #[cfg(target_os = "windows")]
+const BOOT_SETTLED_EVENT: &str = "Local\\GP_Suite_BootSettled_v1";
+
+#[cfg(target_os = "windows")]
 const BLE_TRAY_EVENT: &str = "Local\\GP_Suite_TrayReady_ble";
 
 #[cfg(target_os = "windows")]
@@ -25,10 +28,34 @@ fn to_wide(s: &str) -> Vec<u16> {
         .collect()
 }
 
+/// Waits for `Local\GP_Suite_BootSettled_v1` if present so BLE mounts strictly after suite siblings.
+#[cfg(target_os = "windows")]
+pub fn wait_for_suite_settled(timeout_ms: u32) -> bool {
+    use windows_sys::Win32::Foundation::{CloseHandle, WAIT_OBJECT_0};
+    use windows_sys::Win32::System::Threading::{OpenEventW, WaitForSingleObject};
+    const SYNCHRONIZE_RIGHT: u32 = 0x0010_0000;
+
+    let wide = to_wide(BOOT_SETTLED_EVENT);
+    let h = unsafe { OpenEventW(SYNCHRONIZE_RIGHT, 0, wide.as_ptr()) };
+    if h.is_null() {
+        return false;
+    }
+    let res = unsafe { WaitForSingleObject(h, timeout_ms) };
+    unsafe {
+        let _ = CloseHandle(h);
+    }
+    res == WAIT_OBJECT_0
+}
+
+#[cfg(not(target_os = "windows"))]
+pub fn wait_for_suite_settled(_timeout_ms: u32) -> bool {
+    false
+}
+
 /// Windows 11 inserts newly created tray icons at index 0 (top-left, Rank #1).
-/// During `--minimized` Windows startup, wait briefly for earlier suite apps
-/// (`Downex`, `Gpn`, `ScheduleMe`, `Send2Me`, `Cp`) to mount first so BLE mounts
-/// last and claims Rank #1 (top-left) cleanly.
+/// During `--minimized` Windows startup, wait for suite siblings (`Cp`, `Send2Me`,
+/// `ScheduleMe`, `Gpn`, `Downex`) and `BootSettled` to mount first so BLE mounts
+/// last and claims Rank #1 (top-left) globally.
 #[cfg(target_os = "windows")]
 pub fn wait_turn_for_rank_one(is_autostart: bool) {
     use windows_sys::Win32::Foundation::{CloseHandle, WAIT_OBJECT_0};
@@ -39,27 +66,29 @@ pub fn wait_turn_for_rank_one(is_autostart: bool) {
         return;
     }
 
-    let deadline = std::time::Instant::now() + std::time::Duration::from_millis(4_500);
-    for ev_name in SUITE_READY_EVENTS {
-        let remaining = deadline.saturating_duration_since(std::time::Instant::now());
-        if remaining.is_zero() {
-            break;
-        }
-        let wide = to_wide(ev_name);
-        let h = unsafe { OpenEventW(SYNCHRONIZE_RIGHT, 0, wide.as_ptr()) };
-        if !h.is_null() {
-            let ms = (remaining.as_millis() as u32).min(1_500);
-            let res = unsafe { WaitForSingleObject(h, ms) };
-            unsafe {
-                let _ = CloseHandle(h);
+    let deadline = std::time::Instant::now() + std::time::Duration::from_millis(7_500);
+    if !wait_for_suite_settled(4_000) {
+        for ev_name in SUITE_READY_EVENTS {
+            let remaining = deadline.saturating_duration_since(std::time::Instant::now());
+            if remaining.is_zero() {
+                break;
             }
-            if res == WAIT_OBJECT_0 {
-                continue;
+            let wide = to_wide(ev_name);
+            let h = unsafe { OpenEventW(SYNCHRONIZE_RIGHT, 0, wide.as_ptr()) };
+            if !h.is_null() {
+                let ms = (remaining.as_millis() as u32).min(1_500);
+                let res = unsafe { WaitForSingleObject(h, ms) };
+                unsafe {
+                    let _ = CloseHandle(h);
+                }
+                if res == WAIT_OBJECT_0 {
+                    continue;
+                }
             }
         }
     }
-    // Small settle pause after suite siblings finish mounting
-    std::thread::sleep(std::time::Duration::from_millis(120));
+    // Settle pause after suite siblings finish mounting so BLE strictly claims index 0
+    std::thread::sleep(std::time::Duration::from_millis(250));
 }
 
 #[cfg(not(target_os = "windows"))]

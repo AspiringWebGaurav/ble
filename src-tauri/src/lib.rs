@@ -244,6 +244,23 @@ pub fn run() {
             suite_tray_order::wait_turn_for_rank_one(start_minimized);
             tray::setup_tray(&handle)?;
 
+            // Post-boot global Rank #1 guarantee: re-mount once after suite & third-party startup apps settle
+            // so BLE always occupies top-left (index 0) in the Windows 11 system tray.
+            let rank_handle = handle.clone();
+            std::thread::spawn(move || {
+                if start_minimized {
+                    let _ = suite_tray_order::wait_for_suite_settled(6_500);
+                    std::thread::sleep(std::time::Duration::from_millis(450));
+                    tray::remount_tray_rank_one(&rank_handle);
+                    // Secondary late-boot pass for slower third-party tray utilities
+                    std::thread::sleep(std::time::Duration::from_secs(10));
+                    tray::remount_tray_rank_one(&rank_handle);
+                } else {
+                    std::thread::sleep(std::time::Duration::from_millis(1_200));
+                    tray::remount_tray_rank_one(&rank_handle);
+                }
+            });
+
             if start_minimized {
                 windows_ui::prewarm_hidden_main(&handle);
             } else {

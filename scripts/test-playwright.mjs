@@ -175,16 +175,16 @@ try {
 
   await page.goto('http://127.0.0.1:1422', { waitUntil: 'networkidle' });
 
-  // 1. Landing checks
+  // 1. Landing checks (86% > 60% target -> dynamic "Will lock at 60%")
   await page.getByText('86').waitFor({ state: 'visible' });
-  await page.getByText('Locked · 60%').waitFor({ state: 'visible' });
-  console.log('[PASS] Landing view renders 86% + Locked · 60%');
+  await page.getByRole('button', { name: /Locked.*Will lock at 60%/i }).waitFor({ state: 'visible' });
+  console.log('[PASS] Landing view renders 86% + Locked / Will lock at 60%');
 
   // 2. Toggle lock off -> on
-  await page.getByRole('button', { name: /Locked · 60%/i }).click();
+  await page.getByRole('button', { name: /Locked.*Will lock at 60%/i }).click();
   await page.getByRole('button', { name: /^Lock$/i }).waitFor({ state: 'visible' });
   await page.getByRole('button', { name: /^Lock$/i }).click();
-  await page.getByRole('button', { name: /Locked · 60%/i }).waitFor({ state: 'visible' });
+  await page.getByRole('button', { name: /Locked.*Will lock at 60%/i }).waitFor({ state: 'visible' });
   console.log('[PASS] Lock toggle OFF -> ON works');
 
   // 3. OTA pipeline phases (including QUEUED while user operating -> RESTARTING)

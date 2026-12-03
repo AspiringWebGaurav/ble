@@ -501,6 +501,19 @@ export default function App() {
             const isUnsupported = phase === 'unsupported';
             const canClick = (isConn && battery.lock_supported && !toggling) || ((isDisconnected || isError) && !refreshingHw);
 
+            const target = settings.target_lock_percent;
+            const level = battery.level_percent;
+            const dynamicLockSub =
+              !battery.battery_present
+                ? `At ${target}%`
+                : level > target
+                  ? `Will lock at ${target}%`
+                  : level < target
+                    ? battery.is_charging
+                      ? `Charging to ${target}%`
+                      : `Cap at ${target}%`
+                    : `At ${target}%`;
+
             const label = toggling
               ? 'Applying...'
               : refreshingHw
@@ -512,8 +525,11 @@ export default function App() {
                     : isUnsupported
                       ? 'Unavailable'
                       : lockActive
-                        ? `Locked · ${settings.target_lock_percent}%`
+                        ? 'Locked'
                         : 'Lock';
+
+            const subLabel =
+              !toggling && !refreshingHw && isConn && lockActive ? dynamicLockSub : null;
 
             const tooltip =
               battery.connection_error ||
@@ -522,8 +538,14 @@ export default function App() {
                 : isDisconnected
                   ? 'Driver disconnected — click to reconnect'
                   : lockActive
-                    ? `Locked (${settings.target_lock_percent}% target) — Click to unlock`
-                    : `Unlocked — Click to lock (${settings.target_lock_percent}% target)`);
+                    ? !battery.battery_present
+                      ? `Locked (${target}% target) — Click to unlock`
+                      : level > target
+                        ? `Charge paused above ${target}% — will lock at ${target}% once battery drops (currently ${level}%). Click to unlock.`
+                        : level < target
+                          ? `Charging capped at ${target}% (currently ${level}%). Click to unlock.`
+                          : `Locked at ${target}% — holding charge steady. Click to unlock.`
+                    : `Unlocked — Click to lock (${target}% target)`);
 
             return (
               <button
@@ -574,9 +596,16 @@ export default function App() {
                     <LockOpen className="w-4 h-4" />
                   )}
                 </div>
-                <span className="font-mono-tabular text-[10px] font-semibold tracking-tight">
-                  {label}
-                </span>
+                <div className="flex flex-col items-center px-1.5 text-center">
+                  <span className="font-mono-tabular text-[10px] font-semibold tracking-tight leading-tight">
+                    {label}
+                  </span>
+                  {subLabel && (
+                    <span className="font-mono-tabular text-[8.5px] font-medium tracking-tight opacity-85 leading-tight mt-0.5">
+                      {subLabel}
+                    </span>
+                  )}
+                </div>
               </button>
             );
           })()}
