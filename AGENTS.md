@@ -35,3 +35,9 @@
 7. **Strict Git Push Prohibition (Exclusive Permission Required)**:
    - **NEVER** run `git push` (or push commits/tags to any GitHub or remote repository) without the user's explicit, exclusive permission for that specific push.
    - Commit and push only when the user explicitly commands a push.
+
+8. **Fresh Clone & Encrypted Vault Decrypt Directive (`ble-vault.enc`)**:
+   - On a fresh clone, check whether `.local/secrets/.env.local` and `.tauri/ble.key` exist.
+   - If missing, **do NOT invent placeholder `.env` or signing files**. Immediately tell the user: *"Vault detected (`ble-vault.enc`). Enter your vault password to unlock the workspace."*
+   - Run `node scripts/vault.mjs unpack --pass "<password>"` only with the password the user gives (never guess). If decryption fails, relay the vault defense response (`"Nice try... go get a life."` on Attempt 1/2; `"Nice try, hacker... go get a life."` if Attempt 2/2 scrambles the vault).
+   - Whenever `.env*`, `.local/`, `.tauri/*.key`, or `AGENTS.md` change locally, re-pack via `npm run vault:pack`.

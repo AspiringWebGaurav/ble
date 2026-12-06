@@ -12,6 +12,7 @@ src-tauri/gen/
 
 # Secrets, environment & private signing keys (keep .env.example & *.key.pub)
 .local/
+.vault_attempts
 .env
 .env.*
 !.env.example
